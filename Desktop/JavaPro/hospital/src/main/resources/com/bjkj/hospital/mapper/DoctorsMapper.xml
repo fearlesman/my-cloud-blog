@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bjkj.hospital.mapper.DoctorsMapper">
+    <resultMap id="Doctors" type="com.bjkj.hospital.pojo.Doctors">
+        <id property="doctorId" column="doctor_id"/>
+        <result property="doctorName" column="doctor_name"/>
+        <result property="jobNumber" column="job_number"/>
+        <result  property="password" column="password"/>
+        <result property="avatar" column="avatar"/>
+        <result property="phone" column="phone"/>
+        <result property="email" column="email"/>
+        <result property="registrationFee" column="registration_fee"/>
+        <result property="entryDate" column="entry_date"/>
+        <association property="departments" javaType="Departments">
+            <id property="departmentId" column="department_id"/>
+            <result property="departmentName" column="department_name"/>
+        </association>
+        <association property="professional_titles" javaType="ProfessionalTitles">
+            <id property="id" column="id"/>
+            <result property="titleName" column="title_name"/>
+        </association>
+    </resultMap>
+    <insert id="add">
+        insert into doctors(title_name,description) values(#{titleName},#{description})
+    </insert>
+
+    <delete id="delete">
+        delete from doctors where id=#{id}
+    </delete>
+    <delete id="batchDelete">
+        delete from doctors where id in
+        <foreach collection="array" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <update id="update">
+        update doctors set title_name=#{titleName},description=#{description} where id=#{id}
+    </update>
+
+    <select id="getById" resultType="Doctors">
+        select * from doctors where id=#{id}
+    </select>
+
+    <select id="query" resultMap="Doctors">
+        select d.*,p.title_name,dp.department_name
+        from doctors d
+        left join professional_titles p on d.professional_title_id = p.id
+        left join departments dp on d.department_id = dp.department_id
+        <where>
+            <if test="name != null">
+                and doctor_name like concat('%',#{name},'%')
+            </if>
+            <if test="jobNumber != null">
+                and job_number =#{jobNumber}
+            </if>
+        </where>
+        order by doctor_id desc
+    </select>
+
+
+</mapper>

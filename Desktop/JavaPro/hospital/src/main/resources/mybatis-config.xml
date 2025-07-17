@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <!-- 引入配置的资源文件 -->
+    <properties resource="db.properties"/>
+
+
+    <!--添加日志-->
+    <settings>
+        <setting name="logImpl" value="STDOUT_LOGGING" />
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+    </settings>
+
+
+    <typeAliases>
+        <package name="com.bjkj.hospital.pojo" />
+    </typeAliases>
+
+
+    <plugins>
+        <plugin interceptor="com.github.pagehelper.PageInterceptor">
+            <!-- 配置参数，可选 -->
+            <property name="helperDialect" value="mysql"/> <!-- 数据库方言 -->
+            <property name="reasonable" value="true"/> <!-- 分页合理化 -->
+            <property name="supportMethodsArguments" value="true"/> <!-- 支持通过 Mapper 接口参数来传递分页参数 -->
+            <property name="params" value="count=countSql"/> <!-- 启用 count 查询优化 -->
+        </plugin>
+    </plugins>
+    <!-- 对事务的管理和连接池的配置 -->
+    <!-- development:开发模式 work : 工作模式 -->
+    <environments default="development">
+        <environment id="development">
+            <transactionManager type="JDBC"/>
+            <dataSource type="POOLED">
+                <property name="driver" value="${jdbc.driver}"/>
+                <property name="url" value="${jdbc.url}"/>
+                <property name="username" value="${jdbc.username}"/>
+                <property name="password" value="${jdbc.password}"/>
+            </dataSource>
+        </environment>
+    </environments>
+
+
+    <mappers>
+        <package name="com.bjkj.hospital.mapper"/>
+    </mappers>
+
+</configuration>
