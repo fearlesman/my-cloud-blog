@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小星的嵌入式学习笔记 🌸</title>
+  <style>
+    body { font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #333; background: #fdfdfd; }
+    header { text-align: center; margin-bottom: 30px; }
+    h1 { color: #e91e63; }
+    .post { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
+    .date { color: #999; font-size: 0.9em; }
+    footer { text-align: center; margin-top: 40px; color: #999; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>✨ 小星的嵌入式学习笔记</h1>
+    <p>记录 STM32、CPU 设计与网络实验的日常 | 高三 · 电子社</p>
+  </header>
+
+  <div class="post">
+    <h2>📌 今日实验：AXI 总线随机延迟验证</h2>
+    <div class="date">2025-12-24</div>
+    <p>今天调试了 CPU_MEM.v 的数据缓存策略，终于搞定了「仿真通过但上板不过」的问题！原来是前递数据保护时序没对齐～用了拨码开关设随机种子，三种延迟都跑通啦 ✅</p>
+    <p>下一步：加 CSR 指令支持 👩‍💻</p>
+  </div>
+
+  <div class="post">
+    <h2>💡 知识卡：Trojan 协议 vs Shadowsocks</h2>
+    <div class="date">2025-12-20</div>
+    <p>Trojan 更像真实 HTTPS 流量，首包就是 TLS Client Hello，而 SS 有固定特征～所以前者更适合学术用途 📚</p>
+  </div>
+
+  <footer>
+    <p>© 2025 小星的数字花园 | 基于 Cloudflare Pages 静态托管</p>
+    <p>✨ 这里没有广告，只有热爱</p>
+  </footer>
+</body>
+</html>
